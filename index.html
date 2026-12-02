@@ -1,0 +1,663 @@
+<!DOCTYPE html>
+<html lang="en" class="scroll-smooth">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>For Salman Bhai — December 3, 2026</title>
+
+    <!-- Tailwind CSS -->
+    <script src="https://cdn.tailwindcss.com"></script>
+
+    <!-- Google Fonts: Playfair Display & Inter -->
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link href="https://fonts.googleapis.com/css2?family=Inter:wght@300;400;500;600&family=Playfair+Display:ital,wght@0,500;0,600;0,700;1,400;1,600&display=swap" rel="stylesheet">
+
+    <!-- Tailwind Custom Theme Colors & Fonts -->
+    <script>
+        tailwind.config = {
+            theme: {
+                extend: {
+                    colors: {
+                        emeraldDeep: '#042f2e',
+                        emeraldRich: '#064e3b',
+                        emeraldCard: '#085f48',
+                        goldPrimary: '#d4af37',
+                        goldLight: '#f5e6b3',
+                        ivory: '#faf8f2',
+                    },
+                    fontFamily: {
+                        serif: ['"Playfair Display"', 'Georgia', 'serif'],
+                        sans: ['"Inter"', 'system-ui', 'sans-serif'],
+                    },
+                }
+            }
+        }
+    </script>
+
+    <!-- Custom CSS for 3D Flip Cards, Gold Text Gradient & Smooth Transitions -->
+    <style>
+        body {
+            background-color: #042f2e;
+            color: #faf8f2;
+            overflow-x: hidden;
+        }
+
+        /* Warm champagne gold gradient text */
+        .text-gold-gradient {
+            background: linear-gradient(135deg, #f5e6b3 0%, #d4af37 50%, #f5e6b3 100%);
+            -webkit-background-clip: text;
+            -webkit-text-fill-color: transparent;
+            background-clip: text;
+        }
+
+        /* Soft glow on gold buttons */
+        @keyframes goldGlow {
+            0%, 100% { box-shadow: 0 0 18px rgba(212, 175, 55, 0.35); }
+            50% { box-shadow: 0 0 32px rgba(245, 230, 179, 0.6); }
+        }
+        .btn-glow {
+            animation: goldGlow 3s ease-in-out infinite;
+        }
+
+        /* 3D Flip Card Styles */
+        .perspective-1000 {
+            perspective: 1000px;
+        }
+        .flip-card-inner {
+            position: relative;
+            width: 100%;
+            height: 100%;
+            transition: transform 0.65s cubic-bezier(0.4, 0.2, 0.2, 1);
+            transform-style: preserve-3d;
+        }
+        .flip-card.flipped .flip-card-inner {
+            transform: rotateY(180deg);
+        }
+        .flip-card-front,
+        .flip-card-back {
+            position: absolute;
+            inset: 0;
+            backface-visibility: hidden;
+            -webkit-backface-visibility: hidden;
+        }
+        .flip-card-back {
+            transform: rotateY(180deg);
+        }
+
+        /* Scroll Reveal Animation */
+        .reveal {
+            opacity: 0;
+            transform: translateY(24px);
+            transition: opacity 0.8s ease-out, transform 0.8s ease-out;
+        }
+        .reveal.visible {
+            opacity: 1;
+            transform: translateY(0);
+        }
+
+        /* Cover Overlay Fade-Out */
+        #opening-cover {
+            transition: opacity 0.85s ease-in-out, transform 0.85s ease-in-out;
+        }
+        #opening-cover.fade-out {
+            opacity: 0;
+            transform: scale(1.03);
+            pointer-events: none;
+        }
+    </style>
+</head>
+<body class="font-sans antialiased selection:bg-goldPrimary/30 selection:text-goldLight">
+
+    <!-- Subtle Floating Gold Shimmer Background Canvas -->
+    <canvas id="shimmer-canvas" class="fixed inset-0 w-full h-full pointer-events-none z-0"></canvas>
+
+    <!-- Gold & Emerald Confetti Canvas -->
+    <canvas id="confetti-canvas" class="fixed inset-0 w-full h-full pointer-events-none z-50"></canvas>
+
+    <!-- ========================================================= -->
+    <!-- 1. OPENING REVEAL SCREEN                                  -->
+    <!-- ========================================================= -->
+    <div id="opening-cover" class="fixed inset-0 z-40 flex items-center justify-center bg-gradient-to-b from-[#032423] via-emeraldDeep to-[#032221] px-5 text-center">
+        <div class="relative max-w-lg w-full rounded-3xl border border-goldPrimary/55 bg-emeraldRich/65 backdrop-blur-md p-8 sm:p-12 shadow-2xl">
+            <!-- Decorative Gold Corner Borders -->
+            <div class="absolute top-3 left-3 w-7 h-7 border-t-2 border-l-2 border-goldPrimary/85 rounded-tl-lg"></div>
+            <div class="absolute top-3 right-3 w-7 h-7 border-t-2 border-r-2 border-goldPrimary/85 rounded-tr-lg"></div>
+            <div class="absolute bottom-3 left-3 w-7 h-7 border-b-2 border-l-2 border-goldPrimary/85 rounded-bl-lg"></div>
+            <div class="absolute bottom-3 right-3 w-7 h-7 border-b-2 border-r-2 border-goldPrimary/85 rounded-br-lg"></div>
+
+            <!-- Ornamental Gold Star -->
+            <div class="flex justify-center mb-5">
+                <svg class="w-11 h-11 text-goldPrimary" viewBox="0 0 64 64" fill="none" xmlns="http://www.w3.org/2000/svg">
+                    <path d="M32 6L37 22L54 22L40 32L45 48L32 38L19 48L24 32L10 22L27 22L32 6Z" stroke="currentColor" stroke-width="1.5" fill="rgba(212,175,55,0.16)"/>
+                    <circle cx="32" cy="30" r="3.5" fill="#f5e6b3"/>
+                </svg>
+            </div>
+
+            <h1 class="font-serif text-4xl sm:text-5xl font-semibold text-gold-gradient leading-tight mb-4">
+                For Salman Bhai
+            </h1>
+
+            <p class="text-sm sm:text-base text-goldLight/90 font-normal mb-9">
+                A small note before your big day — From Anas
+            </p>
+
+            <!-- Gold "Open Note" Button -->
+            <button id="open-note-btn" type="button" class="btn-glow group inline-flex items-center justify-center gap-2.5 px-8 py-4 rounded-full bg-gradient-to-r from-[#b89228] via-goldPrimary to-[#f5e6b3] text-emeraldDeep font-semibold text-sm sm:text-base tracking-wide transition-transform duration-300 hover:scale-105 active:scale-95 focus:outline-none focus:ring-2 focus:ring-goldLight focus:ring-offset-2 focus:ring-offset-emeraldDeep">
+                <span>Open Note</span>
+                <svg class="w-4 h-4 transition-transform duration-300 group-hover:translate-x-1" fill="none" stroke="currentColor" stroke-width="2.5" viewBox="0 0 24 24">
+                    <path stroke-linecap="round" stroke-linejoin="round" d="M13.5 4.5L21 12m0 0l-7.5 7.5M21 12H3"/>
+                </svg>
+            </button>
+        </div>
+    </div>
+
+    <!-- ========================================================= -->
+    <!-- MAIN PAGE CONTENT                                         -->
+    <!-- ========================================================= -->
+    <main id="main-content" class="relative z-10 opacity-0 transition-opacity duration-1000">
+
+        <!-- ===================================================== -->
+        <!-- 2. HERO & LIVE COUNTDOWN SECTION                      -->
+        <!-- ===================================================== -->
+        <section class="min-h-screen flex flex-col items-center justify-center px-5 py-20 text-center">
+            <div class="max-w-3xl mx-auto w-full">
+                <!-- Clean Header -->
+                <h1 class="font-serif text-4xl sm:text-6xl md:text-7xl font-semibold text-gold-gradient leading-tight mb-4">
+                    To My Big Brother,<br class="sm:hidden"> Salman Bhai
+                </h1>
+
+                <!-- Ornamental Gold Divider -->
+                <div class="flex items-center justify-center gap-4 my-6">
+                    <div class="h-px w-16 sm:w-28 bg-gradient-to-r from-transparent to-goldPrimary/80"></div>
+                    <svg class="w-5 h-5 text-goldPrimary" viewBox="0 0 24 24" fill="currentColor">
+                        <path d="M12 2L14.5 9.5L22 12L14.5 14.5L12 22L9.5 14.5L2 12L9.5 9.5L12 2Z"/>
+                    </svg>
+                    <div class="h-px w-16 sm:w-28 bg-gradient-to-l from-transparent to-goldPrimary/80"></div>
+                </div>
+
+                <!-- Wedding Date -->
+                <p class="font-serif text-xl sm:text-2xl text-goldLight mb-10">
+                    Wedding Day: December 3, 2026
+                </p>
+
+                <!-- Live Countdown Box -->
+                <div class="max-w-xl mx-auto rounded-3xl border border-goldPrimary/45 bg-emeraldRich/65 backdrop-blur-md p-5 sm:p-8 shadow-xl">
+                    <div id="countdown-grid" class="grid grid-cols-4 gap-2.5 sm:gap-5">
+                        <!-- Days -->
+                        <div class="rounded-2xl bg-emeraldDeep/85 border border-goldPrimary/35 py-4 px-1.5 sm:px-3">
+                            <div id="cd-days" class="font-serif text-2xl sm:text-5xl font-semibold text-goldLight">00</div>
+                            <div class="text-[11px] sm:text-xs uppercase tracking-wider text-ivory/75 mt-1">Days</div>
+                        </div>
+                        <!-- Hours -->
+                        <div class="rounded-2xl bg-emeraldDeep/85 border border-goldPrimary/35 py-4 px-1.5 sm:px-3">
+                            <div id="cd-hours" class="font-serif text-2xl sm:text-5xl font-semibold text-goldLight">00</div>
+                            <div class="text-[11px] sm:text-xs uppercase tracking-wider text-ivory/75 mt-1">Hours</div>
+                        </div>
+                        <!-- Minutes -->
+                        <div class="rounded-2xl bg-emeraldDeep/85 border border-goldPrimary/35 py-4 px-1.5 sm:px-3">
+                            <div id="cd-mins" class="font-serif text-2xl sm:text-5xl font-semibold text-goldLight">00</div>
+                            <div class="text-[11px] sm:text-xs uppercase tracking-wider text-ivory/75 mt-1">Minutes</div>
+                        </div>
+                        <!-- Seconds -->
+                        <div class="rounded-2xl bg-emeraldDeep/85 border border-goldPrimary/35 py-4 px-1.5 sm:px-3">
+                            <div id="cd-secs" class="font-serif text-2xl sm:text-5xl font-semibold text-goldLight">00</div>
+                            <div class="text-[11px] sm:text-xs uppercase tracking-wider text-ivory/75 mt-1">Seconds</div>
+                        </div>
+                    </div>
+
+                    <!-- Celebratory Message when December 3, 2026 arrives -->
+                    <div id="big-day-message" class="hidden py-4">
+                        <p class="font-serif text-2xl sm:text-3xl font-semibold text-gold-gradient">
+                            Today is the Big Day! Happy Wedding, Salman Bhai!
+                        </p>
+                    </div>
+                </div>
+
+                <!-- Scroll Down Link -->
+                <div class="mt-12 flex justify-center">
+                    <a href="#letter-section" class="inline-flex flex-col items-center gap-2 text-xs uppercase tracking-widest text-goldLight/80 hover:text-goldLight transition-colors p-2">
+                        <span>Read My Note</span>
+                        <svg class="w-5 h-5 animate-bounce" fill="none" stroke="currentColor" stroke-width="2" viewBox="0 0 24 24">
+                            <path stroke-linecap="round" stroke-linejoin="round" d="M19.5 8.25l-7.5 7.5-7.5-7.5"/>
+                        </svg>
+                    </a>
+                </div>
+            </div>
+        </section>
+
+        <!-- ===================================================== -->
+        <!-- 3. HEARTFELT LETTER FROM ANAS                         -->
+        <!-- ===================================================== -->
+        <section id="letter-section" class="py-16 sm:py-20 px-5">
+            <div class="max-w-3xl mx-auto reveal">
+                <div class="relative rounded-3xl border border-goldPrimary/45 bg-gradient-to-b from-emeraldRich/85 to-emeraldCard/85 backdrop-blur-md p-7 sm:p-12 shadow-2xl">
+                    <!-- Subtle Inner Ornamental Border -->
+                    <div class="absolute inset-3 rounded-2xl border border-goldPrimary/20 pointer-events-none"></div>
+
+                    <h2 class="font-serif text-3xl sm:text-4xl font-semibold text-gold-gradient mb-6">
+                        Dear Salman Bhai,
+                    </h2>
+
+                    <div class="space-y-5 text-ivory/95 text-base sm:text-lg leading-relaxed font-normal">
+                        <p>
+                            Congratulations! I am really happy that you are getting married on December 3rd. You have always been a great big brother to me, and I am very lucky to have you in my life.
+                        </p>
+                        <p>
+                            Thank you for always guiding me and giving me good advice whenever I need it. I also want to thank you for helping me with my studies. Even when you were a little strict with me, I know it was only because you care about me and want me to do well.
+                        </p>
+                        <p>
+                            You have always been there for me like a true big brother. I am so excited for your wedding on the 3rd, and I wish you a very happy and peaceful life ahead.
+                        </p>
+                    </div>
+
+                    <p class="font-serif italic text-xl sm:text-2xl text-goldLight mt-8 pt-6 border-t border-goldPrimary/25">
+                        — Your younger brother, Anas
+                    </p>
+                </div>
+            </div>
+        </section>
+
+        <!-- ===================================================== -->
+        <!-- 4. FOUR INTERACTIVE FLIP CARDS                        -->
+        <!-- ===================================================== -->
+        <section class="py-16 sm:py-20 px-5">
+            <div class="max-w-5xl mx-auto">
+                <div class="text-center mb-10 reveal">
+                    <h2 class="font-serif text-3xl sm:text-4xl md:text-5xl font-semibold text-gold-gradient mb-3">
+                        4 Things I Appreciate About You
+                    </h2>
+                    <p class="text-sm sm:text-base text-goldLight/80">
+                        Tap or click each card to flip it
+                    </p>
+                </div>
+
+                <!-- 2x2 Grid on Desktop, 1-Column on Mobile -->
+                <div class="grid grid-cols-1 sm:grid-cols-2 gap-6 reveal">
+
+                    <!-- Card 1: My Guide -->
+                    <div class="flip-card perspective-1000 h-64 cursor-pointer select-none" role="button" tabindex="0" aria-label="Flip card: My Guide">
+                        <div class="flip-card-inner rounded-3xl">
+                            <div class="flip-card-front rounded-3xl border border-goldPrimary/45 bg-gradient-to-br from-emeraldRich to-emeraldDeep p-7 flex flex-col items-center justify-center text-center shadow-lg hover:border-goldLight/80 transition-colors">
+                                <div class="w-14 h-14 rounded-2xl bg-goldPrimary/15 border border-goldPrimary/35 flex items-center justify-center mb-4 text-goldLight">
+                                    <!-- Compass Icon -->
+                                    <svg class="w-7 h-7" fill="none" stroke="currentColor" stroke-width="1.7" viewBox="0 0 24 24">
+                                        <circle cx="12" cy="12" r="9"/>
+                                        <path stroke-linecap="round" stroke-linejoin="round" d="M15.5 8.5l-2.2 5.2-5.3 2.3 2.2-5.2 5.3-2.3z"/>
+                                    </svg>
+                                </div>
+                                <h3 class="font-serif text-2xl font-semibold text-goldLight">
+                                    My Guide
+                                </h3>
+                                <span class="mt-3 text-xs uppercase tracking-widest text-goldPrimary/85">Tap to flip</span>
+                            </div>
+                            <div class="flip-card-back rounded-3xl border border-goldLight/55 bg-gradient-to-br from-emeraldCard to-emeraldDeep p-7 flex items-center justify-center text-center shadow-xl">
+                                <p class="text-ivory/95 text-base leading-relaxed">
+                                    Whenever I get stuck or confused, your advice always helps me find the right way.
+                                </p>
+                            </div>
+                        </div>
+                    </div>
+
+                    <!-- Card 2: Strict But Caring -->
+                    <div class="flip-card perspective-1000 h-64 cursor-pointer select-none" role="button" tabindex="0" aria-label="Flip card: Strict But Caring">
+                        <div class="flip-card-inner rounded-3xl">
+                            <div class="flip-card-front rounded-3xl border border-goldPrimary/45 bg-gradient-to-br from-emeraldRich to-emeraldDeep p-7 flex flex-col items-center justify-center text-center shadow-lg hover:border-goldLight/80 transition-colors">
+                                <div class="w-14 h-14 rounded-2xl bg-goldPrimary/15 border border-goldPrimary/35 flex items-center justify-center mb-4 text-goldLight">
+                                    <!-- Book Icon -->
+                                    <svg class="w-7 h-7" fill="none" stroke="currentColor" stroke-width="1.7" viewBox="0 0 24 24">
+                                        <path stroke-linecap="round" stroke-linejoin="round" d="M12 6.042A8.967 8.967 0 006 3.75c-1.052 0-2.062.18-3 .512v14.25A8.987 8.987 0 016 18c2.305 0 4.408.867 6 2.292m0-14.25a8.966 8.966 0 016-2.292c1.052 0 2.062.18 3 .512v14.25A8.987 8.987 0 0018 18a8.967 8.967 0 00-6 2.292m0-14.25v14.25"/>
+                                    </svg>
+                                </div>
+                                <h3 class="font-serif text-2xl font-semibold text-goldLight">
+                                    Strict But Caring
+                                </h3>
+                                <span class="mt-3 text-xs uppercase tracking-widest text-goldPrimary/85">Tap to flip</span>
+                            </div>
+                            <div class="flip-card-back rounded-3xl border border-goldLight/55 bg-gradient-to-br from-emeraldCard to-emeraldDeep p-7 flex items-center justify-center text-center shadow-xl">
+                                <p class="text-ivory/95 text-base leading-relaxed">
+                                    Thank you for pushing me with my studies. I know you were strict only because you wanted the best for me.
+                                </p>
+                            </div>
+                        </div>
+                    </div>
+
+                    <!-- Card 3: Always There -->
+                    <div class="flip-card perspective-1000 h-64 cursor-pointer select-none" role="button" tabindex="0" aria-label="Flip card: Always There">
+                        <div class="flip-card-inner rounded-3xl">
+                            <div class="flip-card-front rounded-3xl border border-goldPrimary/45 bg-gradient-to-br from-emeraldRich to-emeraldDeep p-7 flex flex-col items-center justify-center text-center shadow-lg hover:border-goldLight/80 transition-colors">
+                                <div class="w-14 h-14 rounded-2xl bg-goldPrimary/15 border border-goldPrimary/35 flex items-center justify-center mb-4 text-goldLight">
+                                    <!-- Shield / Heart Icon -->
+                                    <svg class="w-7 h-7" fill="none" stroke="currentColor" stroke-width="1.7" viewBox="0 0 24 24">
+                                        <path stroke-linecap="round" stroke-linejoin="round" d="M21 8.25c0-2.485-2.099-4.5-4.688-4.5-1.935 0-3.597 1.126-4.312 2.733-.715-1.607-2.377-2.733-4.313-2.733C5.1 3.75 3 5.765 3 8.25c0 7.22 9 12 9 12s9-4.78 9-12z"/>
+                                    </svg>
+                                </div>
+                                <h3 class="font-serif text-2xl font-semibold text-goldLight">
+                                    Always There
+                                </h3>
+                                <span class="mt-3 text-xs uppercase tracking-widest text-goldPrimary/85">Tap to flip</span>
+                            </div>
+                            <div class="flip-card-back rounded-3xl border border-goldLight/55 bg-gradient-to-br from-emeraldCard to-emeraldDeep p-7 flex items-center justify-center text-center shadow-xl">
+                                <p class="text-ivory/95 text-base leading-relaxed">
+                                    Having a big brother like you makes me feel safe. I know you always have my back.
+                                </p>
+                            </div>
+                        </div>
+                    </div>
+
+                    <!-- Card 4: The Groom-to-Be -->
+                    <div class="flip-card perspective-1000 h-64 cursor-pointer select-none" role="button" tabindex="0" aria-label="Flip card: The Groom-to-Be">
+                        <div class="flip-card-inner rounded-3xl">
+                            <div class="flip-card-front rounded-3xl border border-goldPrimary/45 bg-gradient-to-br from-emeraldRich to-emeraldDeep p-7 flex flex-col items-center justify-center text-center shadow-lg hover:border-goldLight/80 transition-colors">
+                                <div class="w-14 h-14 rounded-2xl bg-goldPrimary/15 border border-goldPrimary/35 flex items-center justify-center mb-4 text-goldLight">
+                                    <!-- Sparkles Icon -->
+                                    <svg class="w-7 h-7" fill="none" stroke="currentColor" stroke-width="1.7" viewBox="0 0 24 24">
+                                        <path stroke-linecap="round" stroke-linejoin="round" d="M9.813 15.904L9 18.75l-.813-2.846a4.5 4.5 0 00-3.09-3.09L2.25 12l2.846-.813a4.5 4.5 0 003.09-3.09L9 5.25l.813 2.846a4.5 4.5 0 003.09 3.09L15.75 12l-2.846.813a4.5 4.5 0 00-3.09 3.09z"/>
+                                    </svg>
+                                </div>
+                                <h3 class="font-serif text-2xl font-semibold text-goldLight">
+                                    The Groom-to-Be
+                                </h3>
+                                <span class="mt-3 text-xs uppercase tracking-widest text-goldPrimary/85">Tap to flip</span>
+                            </div>
+                            <div class="flip-card-back rounded-3xl border border-goldLight/55 bg-gradient-to-br from-emeraldCard to-emeraldDeep p-7 flex items-center justify-center text-center shadow-xl">
+                                <p class="text-ivory/95 text-base leading-relaxed">
+                                    You are getting married on the 3rd! I am really happy to see you start this new chapter.
+                                </p>
+                            </div>
+                        </div>
+                    </div>
+
+                </div>
+            </div>
+        </section>
+
+        <!-- ===================================================== -->
+        <!-- 5. INTERACTIVE CELEBRATION FOOTER                     -->
+        <!-- ===================================================== -->
+        <footer class="py-16 sm:py-20 px-5 text-center border-t border-goldPrimary/25 bg-gradient-to-b from-transparent to-[#032221]">
+            <div class="max-w-2xl mx-auto reveal">
+                <!-- Rotating Simple Wedding Wish -->
+                <div class="min-h-[3.5rem] flex items-center justify-center mb-7 px-3">
+                    <p id="wish-message" class="font-serif italic text-xl sm:text-2xl text-goldLight transition-opacity duration-300">
+                        Wishing you a very happy married life, Salman Bhai!
+                    </p>
+                </div>
+
+                <!-- Gold "Celebrate & Send Wishes" Button -->
+                <button id="celebrate-btn" type="button" class="inline-flex items-center justify-center gap-2.5 px-8 py-4 rounded-full bg-gradient-to-r from-[#b89228] via-goldPrimary to-[#f5e6b3] text-emeraldDeep font-semibold text-sm sm:text-base tracking-wide shadow-lg shadow-goldPrimary/25 transition-all duration-300 hover:scale-105 active:scale-95 focus:outline-none focus:ring-2 focus:ring-goldLight focus:ring-offset-2 focus:ring-offset-emeraldDeep">
+                    <svg class="w-5 h-5" fill="none" stroke="currentColor" stroke-width="2" viewBox="0 0 24 24">
+                        <path stroke-linecap="round" stroke-linejoin="round" d="M9.813 15.904L9 18.75l-.813-2.846a4.5 4.5 0 00-3.09-3.09L2.25 12l2.846-.813a4.5 4.5 0 003.09-3.09L9 5.25l.813 2.846a4.5 4.5 0 003.09 3.09L15.75 12l-2.846.813a4.5 4.5 0 00-3.09 3.09z"/>
+                    </svg>
+                    <span>Celebrate &amp; Send Wishes</span>
+                </button>
+
+                <!-- Live Wishes Counter -->
+                <div class="mt-6">
+                    <span class="inline-flex items-center gap-2 px-4 py-1.5 rounded-full bg-emeraldRich/80 border border-goldPrimary/35 text-xs sm:text-sm text-ivory/90">
+                        <span>Wishes sent:</span>
+                        <strong id="wish-count" class="text-goldLight font-semibold">0</strong>
+                    </span>
+                </div>
+
+                <!-- Clean Footer Sign-off -->
+                <p class="mt-12 pt-6 border-t border-goldPrimary/15 text-sm text-goldLight/80">
+                    Made with love by Anas &bull; December 3, 2026
+                </p>
+            </div>
+        </footer>
+
+    </main>
+
+    <!-- ========================================================= -->
+    <!-- JAVASCRIPT: OVERLAY, COUNTDOWN, CARDS, CONFETTI & SHIMMER -->
+    <!-- ========================================================= -->
+    <script>
+        (function () {
+            /* 1. Opening Reveal Screen */
+            const openingCover = document.getElementById('opening-cover');
+            const openNoteBtn = document.getElementById('open-note-btn');
+            const mainContent = document.getElementById('main-content');
+
+            document.body.style.overflow = 'hidden';
+
+            openNoteBtn.addEventListener('click', () => {
+                openingCover.classList.add('fade-out');
+                mainContent.classList.remove('opacity-0');
+                document.body.style.overflow = '';
+
+                launchConfetti(85);
+
+                setTimeout(() => {
+                    openingCover.style.display = 'none';
+                }, 850);
+            });
+
+            /* 2. Live Countdown to December 3, 2026 00:00:00 IST (UTC+05:30) */
+            const targetTime = new Date('2026-12-03T00:00:00+05:30').getTime();
+            const cdDays = document.getElementById('cd-days');
+            const cdHours = document.getElementById('cd-hours');
+            const cdMins = document.getElementById('cd-mins');
+            const cdSecs = document.getElementById('cd-secs');
+            const countdownGrid = document.getElementById('countdown-grid');
+            const bigDayMessage = document.getElementById('big-day-message');
+
+            function pad(n) {
+                return String(n).padStart(2, '0');
+            }
+
+            function updateCountdown() {
+                const diff = targetTime - Date.now();
+                if (diff <= 0) {
+                    countdownGrid.classList.add('hidden');
+                    bigDayMessage.classList.remove('hidden');
+                    return;
+                }
+                const days = Math.floor(diff / (1000 * 60 * 60 * 24));
+                const hours = Math.floor((diff % (1000 * 60 * 60 * 24)) / (1000 * 60 * 60));
+                const mins = Math.floor((diff % (1000 * 60 * 60)) / (1000 * 60));
+                const secs = Math.floor((diff % (1000 * 60)) / 1000);
+
+                cdDays.textContent = pad(days);
+                cdHours.textContent = pad(hours);
+                cdMins.textContent = pad(mins);
+                cdSecs.textContent = pad(secs);
+            }
+
+            updateCountdown();
+            setInterval(updateCountdown, 1000);
+
+            /* 3. Interactive 3D Flip Cards */
+            const flipCards = document.querySelectorAll('.flip-card');
+            flipCards.forEach((card) => {
+                const toggle = () => card.classList.toggle('flipped');
+                card.addEventListener('click', toggle);
+                card.addEventListener('keydown', (e) => {
+                    if (e.key === 'Enter' || e.key === ' ') {
+                        e.preventDefault();
+                        toggle();
+                    }
+                });
+            });
+
+            /* 4. Scroll Reveal Animation */
+            const revealItems = document.querySelectorAll('.reveal');
+            if ('IntersectionObserver' in window) {
+                const observer = new IntersectionObserver((entries) => {
+                    entries.forEach((entry) => {
+                        if (entry.isIntersecting) {
+                            entry.target.classList.add('visible');
+                            observer.unobserve(entry.target);
+                        }
+                    });
+                }, { threshold: 0.12 });
+                revealItems.forEach((el) => observer.observe(el));
+            } else {
+                revealItems.forEach((el) => el.classList.add('visible'));
+            }
+
+            /* 5. Interactive Celebration Footer */
+            const celebrateBtn = document.getElementById('celebrate-btn');
+            const wishCountEl = document.getElementById('wish-count');
+            const wishMessageEl = document.getElementById('wish-message');
+
+            const simpleWishes = [
+                'Wishing you a very happy married life, Salman Bhai!',
+                'May your new life be full of peace and happiness!',
+                'So happy for you, Big Brother!',
+                'Best wishes for your big day on the 3rd!'
+            ];
+
+            let wishCount = 0;
+            let wishIndex = 0;
+
+            celebrateBtn.addEventListener('click', () => {
+                wishCount += 1;
+                wishCountEl.textContent = wishCount;
+
+                wishIndex = (wishIndex + 1) % simpleWishes.length;
+                wishMessageEl.style.opacity = '0';
+                setTimeout(() => {
+                    wishMessageEl.textContent = simpleWishes[wishIndex];
+                    wishMessageEl.style.opacity = '1';
+                }, 200);
+
+                launchConfetti(110);
+            });
+
+            /* 6. Subtle Floating Gold Shimmer Background */
+            const shimmerCanvas = document.getElementById('shimmer-canvas');
+            const sCtx = shimmerCanvas.getContext('2d');
+            let shimmerDots = [];
+
+            function resizeShimmer() {
+                shimmerCanvas.width = window.innerWidth;
+                shimmerCanvas.height = window.innerHeight;
+            }
+
+            function initShimmer() {
+                shimmerDots = [];
+                const count = Math.min(40, Math.floor(window.innerWidth / 30));
+                for (let i = 0; i < count; i++) {
+                    shimmerDots.push({
+                        x: Math.random() * shimmerCanvas.width,
+                        y: Math.random() * shimmerCanvas.height,
+                        r: Math.random() * 1.7 + 0.6,
+                        vy: -(Math.random() * 0.3 + 0.12),
+                        vx: (Math.random() - 0.5) * 0.2,
+                        alpha: Math.random() * 0.45 + 0.15,
+                        phase: Math.random() * Math.PI * 2
+                    });
+                }
+            }
+
+            function animateShimmer() {
+                sCtx.clearRect(0, 0, shimmerCanvas.width, shimmerCanvas.height);
+                for (const d of shimmerDots) {
+                    d.y += d.vy;
+                    d.x += d.vx;
+                    d.phase += 0.02;
+
+                    if (d.y < -10) {
+                        d.y = shimmerCanvas.height + 10;
+                        d.x = Math.random() * shimmerCanvas.width;
+                    }
+                    if (d.x < -10) d.x = shimmerCanvas.width + 10;
+                    if (d.x > shimmerCanvas.width + 10) d.x = -10;
+
+                    const a = d.alpha * (0.6 + 0.4 * Math.sin(d.phase));
+                    sCtx.beginPath();
+                    sCtx.arc(d.x, d.y, d.r, 0, Math.PI * 2);
+                    sCtx.fillStyle = `rgba(245, 230, 179, ${a})`;
+                    sCtx.fill();
+                }
+                requestAnimationFrame(animateShimmer);
+            }
+
+            /* 7. Gold & Emerald Confetti Engine */
+            const confettiCanvas = document.getElementById('confetti-canvas');
+            const cCtx = confettiCanvas.getContext('2d');
+            let confetti = [];
+            let confettiRunning = false;
+
+            const colors = ['#d4af37', '#f5e6b3', '#e6c35c', '#064e3b', '#085f48', '#faf8f2'];
+
+            function resizeConfetti() {
+                confettiCanvas.width = window.innerWidth;
+                confettiCanvas.height = window.innerHeight;
+            }
+
+            function launchConfetti(count) {
+                for (let i = 0; i < count; i++) {
+                    confetti.push({
+                        x: Math.random() * confettiCanvas.width,
+                        y: -20 - Math.random() * 100,
+                        w: Math.random() * 8 + 5,
+                        h: Math.random() * 5 + 3,
+                        color: colors[Math.floor(Math.random() * colors.length)],
+                        vx: (Math.random() - 0.5) * 4.5,
+                        vy: Math.random() * 3.2 + 2.4,
+                        angle: Math.random() * 360,
+                        spin: (Math.random() - 0.5) * 9,
+                        opacity: 1
+                    });
+                }
+
+                if (!confettiRunning) {
+                    confettiRunning = true;
+                    animateConfetti();
+                }
+            }
+
+            function animateConfetti() {
+                cCtx.clearRect(0, 0, confettiCanvas.width, confettiCanvas.height);
+
+                for (let i = confetti.length - 1; i >= 0; i--) {
+                    const p = confetti[i];
+                    p.x += p.vx;
+                    p.y += p.vy;
+                    p.vy += 0.06;
+                    p.angle += p.spin;
+
+                    if (p.y > confettiCanvas.height * 0.78) {
+                        p.opacity -= 0.025;
+                    }
+
+                    if (p.opacity <= 0 || p.y > confettiCanvas.height + 30) {
+                        confetti.splice(i, 1);
+                        continue;
+                    }
+
+                    cCtx.save();
+                    cCtx.globalAlpha = Math.max(0, p.opacity);
+                    cCtx.translate(p.x, p.y);
+                    cCtx.rotate((p.angle * Math.PI) / 180);
+                    cCtx.fillStyle = p.color;
+                    cCtx.fillRect(-p.w / 2, -p.h / 2, p.w, p.h);
+                    cCtx.restore();
+                }
+
+                if (confetti.length > 0) {
+                    requestAnimationFrame(animateConfetti);
+                } else {
+                    confettiRunning = false;
+                }
+            }
+
+            /* Initialize on Load & Resize */
+            window.addEventListener('resize', () => {
+                resizeShimmer();
+                initShimmer();
+                resizeConfetti();
+            });
+
+            window.addEventListener('load', () => {
+                resizeShimmer();
+                initShimmer();
+                animateShimmer();
+                resizeConfetti();
+            });
+        })();
+    </script>
+</body>
+</html>
